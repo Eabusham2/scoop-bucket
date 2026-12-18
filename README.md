@@ -22,8 +22,9 @@ scoop install eabusham2/priomode
 | [FileSpy](https://github.com/Eabusham2/New-File-spy) | `scoop install eabusham2/filespy` | Alerts when files are dropped, autoruns or security settings change, or a suspicious program runs |
 | [Task Priority Memory](https://github.com/Eabusham2/task-prio-memory) | `scoop install eabusham2/task-prio-memory` | Remembers each program's CPU priority and affinity and re-applies them every time it starts |
 | [What's Making My Mouse Spin](https://github.com/Eabusham2/whats-making-my-mouse-spin) | `scoop install eabusham2/whats-making-my-mouse-spin` | Finds out which process is making your mouse cursor spin, and why |
+| [Smart AI Studio](https://github.com/Eabusham2/smart-ai-studio) | `scoop install eabusham2/smart-ai-studio` | A local AI reasoning and coding studio with streaming chat, a side-by-side canvas and model downloads on demand |
 
-The apps need Windows 10 1809 or later and are x64 only, except Mangum SI, which also has an ARM64 build. PrioMode, DriveTempMon, MaxPrioGames, GameMode, CMD-spy and FileSpy's window ask for administrator rights when they start. Scoop installs the portable builds and adds a Start menu shortcut; FileSpy also gets the `filespy-cli` command and What's Making My Mouse Spin the `mouse_spin` command. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0.
+The apps need Windows 10 1809 or later and are x64 only, except Mangum SI, which also has an ARM64 build. PrioMode, DriveTempMon, MaxPrioGames, GameMode, CMD-spy and FileSpy's window ask for administrator rights when they start. Scoop installs the portable builds and adds a Start menu shortcut; FileSpy also gets the `filespy-cli` command and What's Making My Mouse Spin the `mouse_spin` command. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0. Smart AI Studio is free for personal, non-commercial use; Scoop keeps its downloaded models and chats across updates.
 
 ## Updates
 
