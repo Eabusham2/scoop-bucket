@@ -1,0 +1,44 @@
+name: Test install
+
+# Run by hand to install one app from this bucket on a clean Windows machine,
+# check its shortcut target, then uninstall it.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Manifest name in bucket/
+        required: true
+        default: smart-ai-studio
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install, check and uninstall
+        shell: pwsh
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          if ($env:APP -notmatch '^[a-z0-9-]+$') { throw 'Invalid app name.' }
+          Invoke-RestMethod https://get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop install "$PWD\bucket\$env:APP.json"
+          $manifest = Get-Content "bucket\$env:APP.json" -Raw | ConvertFrom-Json
+          $app = "$HOME\scoop\apps\$env:APP\current"
+          foreach ($shortcut in $manifest.shortcuts) {
+            $target = Join-Path $app $shortcut[0]
+            if (-not (Test-Path $target)) { throw "$target is missing." }
+            Write-Host "$($shortcut[1]) -> $target"
+          }
+          $left = @(Get-ChildItem $app -File -Filter *.zip*)
+          if ($left) { throw "Archive files were left behind: $($left.Name -join ', ')" }
+          scoop uninstall $env:APP
+          if (Test-Path $app) { throw 'The app was not uninstalled.' }
